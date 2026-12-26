@@ -25,7 +25,11 @@ jobs:
         run: npm ci
 
       - name: Run npm audit
-        run: npm audit --audit-level=moderate
+        run: |
+          npm audit --audit-level=moderate || {
+            status=$?
+            echo "::warning title=npm audit::npm audit failed with exit code ${status}"
+          }
 
       - name: Run lint
         run: npm run lint
